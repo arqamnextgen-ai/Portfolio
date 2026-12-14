@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --background: #F9F8F6;
+    --surface: #FFFFFF;
+    --surface-subtle: #F2F0EC;
+    --foreground: #141413;
+    --muted-foreground: #575652;
+    --subtle-foreground: #787670;
+    --border: #E5E3DD;
+    --border-strong: #CECCC4;
+    --primary: #1D4ED8;
+    --secondary-accent: #6D5BD0;
+  }
+
+  .dark {
+    --background: #111110;
+    --surface: #181817;
+    --surface-subtle: #20201E;
+    --foreground: #F4F3EF;
+    --muted-foreground: #A6A49E;
+    --subtle-foreground: #7D7B75;
+    --border: #2A2A27;
+    --border-strong: #3E3E39;
+    --primary: #3B82F6;
+    --secondary-accent: #8B7FE8;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-foreground min-h-screen;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-[-0.025em] text-foreground;
+  }
+}
+
+/* Editorial Surface & Navigation Utilities */
+.editorial-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.editorial-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.nav-backdrop {
+  background-color: rgba(249, 248, 246, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .nav-backdrop {
+  background-color: rgba(17, 17, 16, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
